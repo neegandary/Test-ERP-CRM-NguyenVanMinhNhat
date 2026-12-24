@@ -1,0 +1,29 @@
+{
+  "name": "orderdesk",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w server",
+    "db:up": "docker compose up -d --wait",
+    "db:stop": "docker compose stop",
+    "seed": "npm run seed -w server",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3"
+  }
+}
